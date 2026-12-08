@@ -21,6 +21,7 @@ export const AuthProvider = ({ children }) => {
   });
   const [token, setToken] = useState(() => localStorage.getItem('moviebuddy_token') || null);
   const [loading, setLoading] = useState(false);
+  const [authNotice, setAuthNotice] = useState('');
 
   const persistSession = (userData, sessionToken) => {
     setUser(userData);
@@ -39,7 +40,10 @@ export const AuthProvider = ({ children }) => {
   }, []);
 
   useEffect(() => {
-    const handleSessionExpired = () => clearSession();
+    const handleSessionExpired = () => {
+      clearSession();
+      setAuthNotice('Your session expired. Please log in again.');
+    };
     window.addEventListener(AUTH_SESSION_EXPIRED_EVENT, handleSessionExpired);
     return () => window.removeEventListener(AUTH_SESSION_EXPIRED_EVENT, handleSessionExpired);
   }, [clearSession]);
@@ -69,6 +73,7 @@ export const AuthProvider = ({ children }) => {
       throw new Error('Authentication response did not include a user and session token.');
     }
     persistSession(userData, sessionToken);
+    setAuthNotice('');
     return userData;
   };
 
@@ -100,6 +105,7 @@ export const AuthProvider = ({ children }) => {
       // Proceed with local logout even if network fails
     }
     clearSession();
+    setAuthNotice('');
   };
 
   const updateLocalUser = (updatedUser) => {
@@ -112,6 +118,8 @@ export const AuthProvider = ({ children }) => {
         user,
         token,
         loading,
+        authNotice,
+        clearAuthNotice: () => setAuthNotice(''),
         isAuthenticated: Boolean(user && token),
         login,
         register,

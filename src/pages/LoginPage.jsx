@@ -4,7 +4,7 @@ import { Clapperboard } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.jsx';
 
 export const LoginPage = () => {
-  const { login, register, loading } = useAuth();
+  const { login, register, loading, authNotice, clearAuthNotice } = useAuth();
   const navigate = useNavigate();
 
   const [isSignUp, setIsSignUp] = useState(false);
@@ -17,6 +17,7 @@ export const LoginPage = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
+    clearAuthNotice();
     try {
       if (isSignUp) {
         if (!name.trim()) {
@@ -131,8 +132,9 @@ export const LoginPage = () => {
           />
         </div>
 
-        {error && (
+        {(error || authNotice) && (
           <div
+            role="alert"
             style={{
               backgroundColor: 'rgba(239, 68, 68, 0.15)',
               color: '#fca5a5',
@@ -141,7 +143,7 @@ export const LoginPage = () => {
               fontSize: '0.85rem'
             }}
           >
-            {error}
+            {error || authNotice}
           </div>
         )}
 

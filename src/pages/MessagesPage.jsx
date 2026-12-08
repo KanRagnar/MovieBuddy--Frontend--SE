@@ -19,19 +19,32 @@ export const MessagesPage = () => {
   const [newMessage, setNewMessage] = useState('');
   const [loading, setLoading] = useState(true);
   const [sending, setSending] = useState(false);
+  const [loadError, setLoadError] = useState('');
 
   const loadChatData = async () => {
-    if (!user) return;
+    if (!user) {
+      setLoading(false);
+      return;
+    }
     setLoading(true);
+    setLoadError('');
     try {
       const [usersRes, textsRes] = await Promise.all([
         fetchAllUsers(),
         fetchUserTexts(user.userId)
       ]);
-      const otherUsers = (usersRes.data || []).filter((u) => u.userId !== user.userId);
-      setBuddies(otherUsers);
+      const users = usersRes.data || [];
+      const currentUser = users.find((candidate) => Number(candidate.id) === Number(user.id));
+      const matchedUserIds = new Set((currentUser?.matchedUsers || []).map(Number));
+      const matchedUsers = users.filter(
+        (candidate) =>
+          Number(candidate.id) !== Number(user.id) &&
+          matchedUserIds.has(Number(candidate.id))
+      );
+      setBuddies(matchedUsers);
       setMessages(textsRes.data || []);
     } catch (err) {
+      setLoadError(err.message);
       showToast(err.message, 'error');
     } finally {
       setLoading(false);
@@ -48,7 +61,7 @@ export const MessagesPage = () => {
 
     setSending(true);
     try {
-      const res = await sendUserText(user.userId, activeBuddy.userId, newMessage.trim());
+      const res = await sendUserText(activeBuddy.userId, newMessage.trim());
       setMessages((prev) => [...prev, res.data]);
       setNewMessage('');
     } catch (err) {
@@ -68,12 +81,12 @@ export const MessagesPage = () => {
     }
   };
 
+  const isMessageWithBuddy = (message, buddyUserId) =>
+    (message.sender === user?.userId && message.receiver === buddyUserId) ||
+    (message.sender === buddyUserId && message.receiver === user?.userId);
+
   const conversationMessages = activeBuddy
-    ? messages.filter(
-        (m) =>
-          (m.sender === user?.userId && m.receiver === activeBuddy.userId) ||
-          (m.sender === activeBuddy.userId && m.receiver === user?.userId)
-      )
+    ? messages.filter((message) => isMessageWithBuddy(message, activeBuddy.userId))
     : [];
 
   return (
@@ -83,6 +96,11 @@ export const MessagesPage = () => {
       <div className="page-content" style={{ display: 'flex', flexDirection: 'column' }}>
         {loading ? (
           <Loader text="Loading conversations..." />
+        ) : loadError ? (
+          <div className="empty-state" role="alert">
+            <p style={{ marginBottom: '12px' }}>{loadError}</p>
+            <button className="btn-secondary" onClick={loadChatData}>Try Again</button>
+          </div>
         ) : !activeBuddy ? (
           <>
             <h2 style={{ fontSize: '1.2rem', fontWeight: 800, textAlign: 'center', marginBottom: '16px' }}>
@@ -93,9 +111,7 @@ export const MessagesPage = () => {
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                 {buddies.map((buddy) => {
-                  const thread = messages.filter(
-                    (m) => m.sender === buddy.userId || m.receiver === buddy.userId
-                  );
+                  const thread = messages.filter((message) => isMessageWithBuddy(message, buddy.userId));
                   const lastMsg = thread[thread.length - 1];
 
                   return (

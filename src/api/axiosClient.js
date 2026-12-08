@@ -51,7 +51,9 @@ axiosClient.interceptors.response.use(
       error.response?.data?.message ||
       error.message ||
       'Network error communicating with backend';
-    return Promise.reject(new Error(serverMessage));
+    const requestError = new Error(serverMessage);
+    requestError.status = error.response?.status;
+    return Promise.reject(requestError);
   }
 );
 

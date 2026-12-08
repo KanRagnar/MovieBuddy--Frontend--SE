@@ -46,7 +46,7 @@ export const SwipePage = () => {
     setSwiping(true);
     try {
       const res = await swipeUser(user.id, currentProfile.id, direction);
-      if (res.data?.matched) {
+      if (res.data?.matched === true) {
         showToast(`It's a Match with ${currentProfile.name}! You can now chat.`, 'success');
         await refreshUser();
       } else if (direction === 'right') {

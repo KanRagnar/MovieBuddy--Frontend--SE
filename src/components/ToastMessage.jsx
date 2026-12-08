@@ -11,6 +11,8 @@ export const ToastMessage = ({ toast, onClose }) => {
 
   return (
     <div
+      role={toast.type === 'error' ? 'alert' : 'status'}
+      aria-live={toast.type === 'error' ? 'assertive' : 'polite'}
       onClick={onClose}
       style={{
         position: 'fixed',

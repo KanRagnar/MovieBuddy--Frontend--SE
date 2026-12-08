@@ -12,7 +12,7 @@ export const fetchReviews = async (titleId) => {
 /**
  * Submits a new review for a specific title.
  * @param {number|string} titleId
- * @param {{ comment: string, rate: number, userId?: number }} payload
+ * @param {{ comment: string, rate: number }} payload
  */
 export const createReview = async (titleId, payload) => {
   return await axiosClient.post(`/title/${titleId}/Review`, payload);

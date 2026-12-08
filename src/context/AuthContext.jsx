@@ -1,11 +1,18 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import { loginUser as apiLogin, logoutUser as apiLogout, fetchUserById, registerUser } from '../api/userApi.js';
+import { AUTH_SESSION_EXPIRED_EVENT } from '../api/axiosClient.js';
 
 const AuthContext = createContext(null);
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(() => {
     try {
+      const savedToken = localStorage.getItem('moviebuddy_token');
+      if (savedToken?.startsWith('moviebuddy-token-')) {
+        localStorage.removeItem('moviebuddy_user');
+        localStorage.removeItem('moviebuddy_token');
+        return null;
+      }
       const saved = localStorage.getItem('moviebuddy_user');
       return saved ? JSON.parse(saved) : null;
     } catch {
@@ -24,6 +31,19 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
+  const clearSession = useCallback(() => {
+    setUser(null);
+    setToken(null);
+    localStorage.removeItem('moviebuddy_user');
+    localStorage.removeItem('moviebuddy_token');
+  }, []);
+
+  useEffect(() => {
+    const handleSessionExpired = () => clearSession();
+    window.addEventListener(AUTH_SESSION_EXPIRED_EVENT, handleSessionExpired);
+    return () => window.removeEventListener(AUTH_SESSION_EXPIRED_EVENT, handleSessionExpired);
+  }, [clearSession]);
+
   const refreshUser = useCallback(async () => {
     if (!user?.id) return;
     try {
@@ -37,17 +57,26 @@ export const AuthProvider = ({ children }) => {
   }, [user?.id, token]);
 
   useEffect(() => {
-    if (user?.id) {
+    if (user?.id && token) {
       refreshUser();
     }
   }, []);
+
+  const persistAuthenticatedSession = (response) => {
+    const userData = response?.data?.user;
+    const sessionToken = response?.data?.token;
+    if (!userData || !sessionToken) {
+      throw new Error('Authentication response did not include a user and session token.');
+    }
+    persistSession(userData, sessionToken);
+    return userData;
+  };
 
   const login = async (username, password) => {
     setLoading(true);
     try {
       const res = await apiLogin(username, password);
-      persistSession(res.data.user, res.data.token);
-      return res.data.user;
+      return persistAuthenticatedSession(res);
     } finally {
       setLoading(false);
     }
@@ -56,10 +85,9 @@ export const AuthProvider = ({ children }) => {
   const register = async (userData) => {
     setLoading(true);
     try {
-      const res = await registerUser(userData);
-      const fakeToken = `moviebuddy-token-${res.data.id}-${Date.now()}`;
-      persistSession(res.data, fakeToken);
-      return res.data;
+      await registerUser(userData);
+      const res = await apiLogin(userData.userId, userData.password);
+      return persistAuthenticatedSession(res);
     } finally {
       setLoading(false);
     }
@@ -71,10 +99,7 @@ export const AuthProvider = ({ children }) => {
     } catch {
       // Proceed with local logout even if network fails
     }
-    setUser(null);
-    setToken(null);
-    localStorage.removeItem('moviebuddy_user');
-    localStorage.removeItem('moviebuddy_token');
+    clearSession();
   };
 
   const updateLocalUser = (updatedUser) => {
@@ -87,7 +112,7 @@ export const AuthProvider = ({ children }) => {
         user,
         token,
         loading,
-        isAuthenticated: Boolean(user),
+        isAuthenticated: Boolean(user && token),
         login,
         register,
         logout,

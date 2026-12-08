@@ -89,8 +89,7 @@ export const TitleDetailsPage = () => {
       } else {
         await createReview(titleId, {
           comment: comment.trim(),
-          rate: Number(rate),
-          userId: user?.id || 1
+          rate: Number(rate)
         });
         showToast('Review uploaded successfully!', 'success');
       }
@@ -335,20 +334,24 @@ export const TitleDetailsPage = () => {
                     </span>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                       <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{rev.date}</span>
-                      <button
-                        onClick={() => handleEditClick(rev)}
-                        title="Edit review"
-                        style={{ background: 'transparent', color: 'var(--text-secondary)' }}
-                      >
-                        <Edit3 size={15} />
-                      </button>
-                      <button
-                        onClick={() => handleDeleteReview(rev.id)}
-                        title="Delete review"
-                        style={{ background: 'transparent', color: 'var(--accent-danger)' }}
-                      >
-                        <Trash2 size={15} />
-                      </button>
+                      {Number(rev.userId) === Number(user?.id) && (
+                        <>
+                          <button
+                            onClick={() => handleEditClick(rev)}
+                            title="Edit review"
+                            style={{ background: 'transparent', color: 'var(--text-secondary)' }}
+                          >
+                            <Edit3 size={15} />
+                          </button>
+                          <button
+                            onClick={() => handleDeleteReview(rev.id)}
+                            title="Delete review"
+                            style={{ background: 'transparent', color: 'var(--accent-danger)' }}
+                          >
+                            <Trash2 size={15} />
+                          </button>
+                        </>
+                      )}
                     </div>
                   </div>
                   <p style={{ fontSize: '0.9rem', color: 'var(--text-primary)' }}>{rev.comment}</p>

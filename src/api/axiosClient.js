@@ -1,5 +1,7 @@
 import axios from 'axios';
 
+export const AUTH_SESSION_EXPIRED_EVENT = 'moviebuddy:auth-session-expired';
+
 const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000/api';
 
 const axiosClient = axios.create({
@@ -35,6 +37,15 @@ axiosClient.interceptors.request.use((config) => {
 axiosClient.interceptors.response.use(
   (response) => response.data,
   (error) => {
+    const isLoginRequest = error.config?.url?.replace(/\/+$/, '').endsWith('/user/login');
+    if (
+      error.response?.status === 401 &&
+      !isLoginRequest &&
+      typeof window !== 'undefined'
+    ) {
+      window.dispatchEvent(new Event(AUTH_SESSION_EXPIRED_EVENT));
+    }
+
     const serverMessage =
       error.response?.data?.error ||
       error.response?.data?.message ||

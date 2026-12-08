@@ -1,21 +1,19 @@
 import axiosClient from './axiosClient.js';
 
 /**
- * Authenticates user via query parameters per OpenAPI spec.
+ * Authenticates a user with credentials in the request body.
  * @param {string} username
  * @param {string} password
  */
 export const loginUser = async (username, password) => {
-  return await axiosClient.get('/user/login', {
-    params: { username, password }
-  });
+  return await axiosClient.post('/user/login', { username, password });
 };
 
 /**
  * Logs out current user.
  */
 export const logoutUser = async () => {
-  return await axiosClient.get('/user/logout');
+  return await axiosClient.post('/user/logout');
 };
 
 /**

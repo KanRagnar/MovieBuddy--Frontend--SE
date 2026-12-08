@@ -3,7 +3,7 @@
 Standalone React web application for **MovieBuddy**, built according to the UI wireframes, OpenAPI specification, and User Stories, integrated directly with the Node.js/Express REST API backend.
 
 ## Features & Screens
-1. **Login / Register (`/login`)**: Authenticate with backend (`GET /user/login`) or create a new user account (`POST /user`).
+1. **Login / Register (`/login`)**: Authenticate with backend (`POST /user/login`) or create a new user account (`POST /user`).
 2. **Home / Discover Titles (`/`)**: Browse movies & series by genre, search by keywords (`GET /title`, `GET /title/search`), and click any title for details.
 3. **Title Details & Reviews (`/title/:titleId`)**: View synopsis, release date, duration/seasons, toggle Favorites (`POST/DELETE /title/:titleId/AddToFavorites`), and create/edit/delete reviews (`POST /title/:titleId/Review`, `PUT/DELETE /review/:reviewId`).
 4. **Watch With / Swiping (`/swipe`)**: View one user profile at a time, toggle between profile photo & their favorite movies, and swipe left/right (`POST /user/:userId/swipe`) with instant match alerts.

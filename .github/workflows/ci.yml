@@ -25,7 +25,7 @@ jobs:
           wait-on: 'http://localhost:5173'
           wait-on-timeout: 180
         env:
-          REACT_APP_BACKEND_URL: https://render-backend-2gxe.onrender.com/api
+          REACT_APP_BACKEND_URL: https://moviebuddy-backend-se.onrender.com/
           BROWSER: none
 # Cypress here tests on the production backend, 
 # because the backend is deployed on Render and we don't have a CI job for the backend yet.

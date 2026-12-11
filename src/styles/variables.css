@@ -17,5 +17,5 @@
   --radius-lg: 20px;
   --radius-full: 9999px;
   --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.45);
-  --max-app-width: 480px;
+  --max-app-width: 100%;
 }

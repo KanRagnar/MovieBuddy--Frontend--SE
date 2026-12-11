@@ -96,7 +96,10 @@ export const ProfilePage = () => {
             borderRadius: 'var(--radius-lg)',
             overflow: 'hidden',
             border: '1px solid var(--border-color)',
-            marginBottom: '18px'
+            marginBottom: '18px',
+            width: '100%',
+            maxWidth: '800px',
+            margin: '0 auto 18px'
           }}
         >
           <div style={{ position: 'relative', height: '190px', backgroundColor: '#12151c' }}>

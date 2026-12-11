@@ -143,7 +143,7 @@ export const HomePage = () => {
             {movies.length > 0 && (
               <section style={{ marginBottom: '22px' }}>
                 <h3 className="section-title">Top Movies</h3>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '12px' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(150px, 190px))', gap: '12px' }}>
                   {movies.map((item) => (
                     <TitleCard key={item.id} title={item} />
                   ))}
@@ -154,7 +154,7 @@ export const HomePage = () => {
             {series.length > 0 && (
               <section>
                 <h3 className="section-title">Top Series</h3>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '12px' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(150px, 190px))', gap: '12px' }}>
                   {series.map((item) => (
                     <TitleCard key={item.id} title={item} />
                   ))}

@@ -95,7 +95,10 @@ export const SwipePage = () => {
               boxShadow: 'var(--shadow-card)',
               flex: 1,
               display: 'flex',
-              flexDirection: 'column'
+              flexDirection: 'column',
+              width: '100%',
+              maxWidth: '520px',
+              alignSelf: 'center',
             }}
           >
             {/* Card Media Area: Toggle between Photo & Favorite Movies Grid per Mockup */}

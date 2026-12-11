@@ -148,7 +148,7 @@ export const TitleDetailsPage = () => {
     <>
       <Navbar />
       <ToastMessage toast={toast} onClose={clearToast} />
-      <div className="page-content">
+      <div className="page-content" style={{ maxWidth: '900px', width: '100%', margin: '0 auto' }}>
         <button
           onClick={() => navigate(-1)}
           style={{
@@ -180,7 +180,14 @@ export const TitleDetailsPage = () => {
             onError={(e) => {
               e.currentTarget.src = FALLBACK_POSTER;
             }}
-            style={{ width: '100%', maxHeight: '300px', objectFit: 'cover', display: 'block' }}
+            style={{
+              width: '100%',
+              maxWidth: '200px',
+              height: '300px',
+              objectFit: 'cover',
+              display: 'block',
+              margin: '0 auto'
+            }}
           />
           <div style={{ padding: '16px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '12px' }}>

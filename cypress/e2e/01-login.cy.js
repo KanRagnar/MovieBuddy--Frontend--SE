@@ -23,7 +23,7 @@ describe('login page', ()=>{
         cy.get('form div')
             .should('be.visible')
             .and('not.be.empty')
-            .and('contain', 'Invalid'); // ή όποιο μήνυμα γυρνάει το backend σου, π.χ. 'error' / 'credentials'
+            .and('contain', 'Invalid'); 
 
         // Επιβεβαιώνουμε ότι έμεινε στη σελίδα login
         cy.url().should('include', '/login');
@@ -31,7 +31,7 @@ describe('login page', ()=>{
     
     it('Should let user move to the Sign up page', () =>{
         cy.get('button[type="button"]').click()
-        cy.get('input[placeholder="Username"]').clear().type("John")
+        cy.get('input[placeholder="Username"]').clear().type(`John${Date.now()}`)
         cy.get('input[placeholder="e.g. Maria K."]').clear().type("Snow")
         cy.get('input[type="number"]').clear().type("24")
         cy.get('input[placeholder="Password"]').clear().type("johnsnow")

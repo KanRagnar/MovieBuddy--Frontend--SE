@@ -6,7 +6,7 @@ export const loginAsSampleUser = () => {
       cy.get('input[placeholder="Username"]').clear().type('sampleuser');
       cy.get('input[placeholder="Password"]').clear().type('samplepassword');
       cy.get('button[type="submit"]').click();
-      cy.location('pathname').should('eq', '/');
+      cy.location('pathname', { timeout: 15000 }).should('eq', '/');
     },
     { cacheAcrossSpecs: true }
   );

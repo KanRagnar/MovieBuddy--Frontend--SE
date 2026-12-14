@@ -9,6 +9,7 @@ describe('Landing page/Home page', ()=>{
             cy.get('input[placeholder="Username"]').clear().type('sampleuser')
             cy.get('input[placeholder="Password"]').clear().type('samplepassword')
             cy.get('button[type="submit"]').click()
+            cy.url().should('eq', 'http://localhost:5173/')
         })
         cy.visit('http://localhost:5173/');
         cy.url().should('eq','http://localhost:5173/')

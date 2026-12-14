@@ -1,16 +1,8 @@
+import { loginAsSampleUser } from './authSession.js';
+
 describe('Landing page/Home page', ()=>{
     beforeEach(() => { 
-        // session opening avoids rate limit problem
-        cy.session('Home page',()=>{
-            //logs in the mock up user
-            cy.visit('http://localhost:5173/login')
-            cy.url().should('include','/login')
-
-            cy.get('input[placeholder="Username"]').clear().type('sampleuser')
-            cy.get('input[placeholder="Password"]').clear().type('samplepassword')
-            cy.get('button[type="submit"]').click()
-            cy.url().should('eq', 'http://localhost:5173/')
-        })
+        loginAsSampleUser()
         cy.visit('http://localhost:5173/');
         cy.url().should('eq','http://localhost:5173/')
 

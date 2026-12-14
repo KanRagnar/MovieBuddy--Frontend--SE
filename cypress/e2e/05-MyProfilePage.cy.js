@@ -1,12 +1,8 @@
+import { loginAsSampleUser } from './authSession.js';
+
 describe('My Profile Page',()=>{
     beforeEach(()=>{
-        cy.session('Messaging test',()=>{
-            cy.visit('http://localhost:5173/login')
-            cy.get('input[placeholder="Username"]').clear().type('sampleuser')
-            cy.get('input[placeholder="Password"]').clear().type('samplepassword')
-            cy.get('button[type="submit"]').click()
-            cy.url().should('eq', 'http://localhost:5173/')
-        })
+        loginAsSampleUser()
         
         cy.visit('http://localhost:5173/profile')
 

@@ -1,14 +1,8 @@
+import { loginAsSampleUser } from './authSession.js';
+
 describe('Swiping page', ()=>{
     beforeEach(() => {
-        // opens a session to avoid rate limit problems by logging in once
-        cy.session('swipe-user', () => {
-            cy.visit('http://localhost:5173/login')
-            cy.get('input[placeholder="Username"]').clear().type('sampleuser')
-            cy.get('input[placeholder="Password"]').clear().type('samplepassword')
-            cy.get('button[type="submit"]').click()
-            cy.url().should('eq', 'http://localhost:5173/')
-        });
-
+        loginAsSampleUser()
         cy.visit('http://localhost:5173/swipe')
         cy.location('pathname').should('eq', '/swipe')
     });

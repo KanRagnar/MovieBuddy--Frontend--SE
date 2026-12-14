@@ -35,12 +35,18 @@ describe('My Profile Page',()=>{
             .should('not.contain.text', 'Dont change');
         });
 
-    it('Should not allow the user to leave empty his age',()=>{
-        cy.get('button[class="btn-secondary"]').click()
-        cy.get('input').eq(1).clear()
-        cy.get('button[class="btn-primary"]').click()
+    it('Should not allow the user to leave empty his age', () => {
+        cy.get('button[class="btn-secondary"]').click();
 
-        cy.get('[role=alert]').should('be.visible')
-    })
+        cy.get('input[type="number"]')
+            .clear()
+            .should('have.value', '');
+
+        cy.contains('button', 'Save Changes').click();
+
+        cy.get('[role="alert"]')
+            .should('be.visible')
+            .and('contain', 'Age must be between 18 and 120.');
+    });
 
 })
